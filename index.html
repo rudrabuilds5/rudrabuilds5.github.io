@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusFlow | Take Control</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
+ text-align:center;
+}
+header{
+ padding:22px;
+ font-size:24px;
+ font-weight:bold;
+ color:#8b9cff;
+}
+main{padding:55px 20px}
+h1{font-size:42px;margin-bottom:12px}
+p{color:#aab3ca;line-height:1.6}
+.card{
+ max-width:430px;
+ margin:30px auto;
+ padding:30px;
+ background:#151e35;
+ border:1px solid #283653;
+ border-radius:18px;
+}
+#timer{font-size:65px;margin:25px 0}
+button{
+ border:0;
+ padding:13px 24px;
+ margin:6px;
+ border-radius:9px;
+ background:#7186ff;
+ color:white;
+ font-size:16px;
+ cursor:pointer;
+}
+button:hover{background:#5369e8}
+footer{padding:30px;color:#77819b}
+</style>
+</head>
+<body>
+<header>FOCUSFLOW</header>
+<main>
+<h1>Take Control of Your Focus.</h1>
+<p>Less distraction. More progress.<br>
+Build better habits, one session at a time.</p>
+
+<div class="card">
+<h2>Focus Timer</h2>
+<div id="timer">25:00</div>
+<button onclick="startTimer()">Start</button>
+<button onclick="pauseTimer()">Pause</button>
+<button onclick="resetTimer()">Reset</button>
+</div>
+
+<h2>One session. One goal.</h2>
+<p>Start small. Stay consistent. Make progress.</p>
+</main>
+<footer>FocusFlow | Build your best habits.</footer>
+
+<script>
+let seconds=1500;
+let interval=null;
+
+function display(){
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("timer").textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+}
+
+function startTimer(){
+ if(interval!==null)return;
+ interval=setInterval(()=>{
+  if(seconds>0){
+   seconds--;
+   display();
+  }else{
+   clearInterval(interval);
+   interval=null;
+   alert("Focus session complete!");
+  }
+ },1000);
+}
+
+function pauseTimer(){
+ clearInterval(interval);
+ interval=null;
+}
+
+function resetTimer(){
+ pauseTimer();
+ seconds=1500;
+ display();
+}
+</script>
+</body>
+</html>
