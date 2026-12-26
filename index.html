@@ -177,6 +177,85 @@ footer {
   .container {padding:15px}
   .hero {padding-top:32px}
 }
+  /* SETTINGS BUTTON */
+
+.settings-button {
+  background: #17243a;
+  color: white;
+  border: 1px solid #26354c;
+  border-radius: 9px;
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+/* SETTINGS POPUP */
+
+.settings-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.settings-overlay.show {
+  display: flex;
+}
+
+.settings-modal {
+  width: 100%;
+  max-width: 420px;
+  background: #111a2b;
+  border: 1px solid #26354c;
+  border-radius: 18px;
+  padding: 23px;
+  color: white;
+  box-shadow: 0 20px 60px #0009;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.settings-header h2 {
+  font-size: 21px;
+}
+
+.settings-header button {
+  background: #26354c;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 22px;
+}
+
+.settings-modal p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding: 14px;
+  background: #17243a;
+  border-radius: 10px;
+}
+
+.setting-item input {
+  width: 20px;
+  margin: 0;
+  accent-color: #818cf8;
+}
 </style>
 </head>
 
@@ -184,14 +263,34 @@ footer {
 
 <header>
   <div class="logo">FOCUS<span>FLOW.</span></div>
-  <nav>
-    <a href="#dashboard">Home</a>
-    <a href="#focus">Focus</a>
-    <a href="#tasks">Tasks</a>
-    <a href="#habits">Habits</a>
-  </nav>
+<nav>
+  <a href="#dashboard">Home</a>
+  <a href="#focus">Focus</a>
+  <a href="#tasks">Tasks</a>
+  <a href="#habits">Habits</a>
+  <button class="settings-button" onclick="openSettings()">
+    ⚙ Settings
+  </button>
+</nav>
 </header>
 
+  <div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-modal">
+
+    <div class="settings-header">
+      <h2>⚙ Settings</h2>
+      <button onclick="closeSettings()">×</button>
+    </div>
+
+    <p>Customize your FocusFlow experience.</p>
+
+    <div class="setting-item">
+      <span>Sound Effects</span>
+      <input type="checkbox" id="soundToggle" checked>
+    </div>
+
+  </div>
+  </div>
 <main class="container">
 
 <section class="hero" id="dashboard">
