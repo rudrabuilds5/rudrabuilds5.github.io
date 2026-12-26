@@ -335,6 +335,57 @@ const getData = (key, fallback) => {
     return fallback;
   }
 };
+  // SOUND EFFECTS
+
+let audioContext;
+
+function playSound(type) {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!audioContext) {
+    audioContext = new AudioContextClass();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  function tone(frequency, delay, duration) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const startTime = audioContext.currentTime + delay;
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+
+    gain.gain.setValueAtTime(0.001, startTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.12, startTime + 0.02
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, startTime + duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(startTime);
+    oscillator.stop(startTime + duration);
+  }
+
+  if (type === "start") {
+    tone(660, 0, 0.16);
+  }
+
+  if (type === "task") {
+    tone(660, 0, 0.12);
+    tone(880, 0.13, 0.18);
+  }
+}
 
 let tasks = getData("ff_tasks", []);
 let habits = getData("ff_habits", [
@@ -360,9 +411,16 @@ function renderTasks() {
     checkbox.type="checkbox";
     checkbox.checked=task.done;
     checkbox.onchange=()=>{
-      tasks[index].done=checkbox.checked;
-      save();renderTasks();updateStats();
-    };
+  tasks[index].done=checkbox.checked;
+
+  if (checkbox.checked) {
+    playSound("task");
+  }
+
+  save();
+  renderTasks();
+  updateStats();
+};
     const span=document.createElement("span");
     span.textContent=task.name;
     const del=document.createElement("button");
@@ -442,6 +500,7 @@ function displayTimer() {
 
 function startTimer() {
   if(interval!==null)return;
+  playSound("start");
   document.getElementById("timerStatus").textContent="Stay focused. Keep going.";
   interval=setInterval(()=>{
     if(remaining>0){
