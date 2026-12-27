@@ -836,17 +836,97 @@ function closeBrainGym() {
 }
 
 function startBrainGame(game) {
-  const titles = {
-    memory: "Memory Matrix",
-    logic: "Number Logic",
-    focus: "Focus Clash",
-    math: "Mental Math"
-  };
+  const area = document.getElementById("brainGameArea");
+  const title = document.getElementById("brainGameTitle");
+  const message = document.getElementById("brainGameMessage");
 
-  document.getElementById("brainGameArea").style.display = "block";
-  document.getElementById("brainGameTitle").textContent = titles[game];
-  document.getElementById("brainGameMessage").textContent =
-    "This game is coming next!";
+  area.style.display = "block";
+  title.textContent = "Memory Matrix";
+
+  if (game !== "memory") {
+    message.textContent = "This game is coming soon!";
+    return;
+  }
+
+  let pattern = [];
+  let selected = [];
+
+  function newRound() {
+    pattern = [];
+    selected = [];
+
+    while (pattern.length < 3) {
+      const n = Math.floor(Math.random() * 9);
+      if (!pattern.includes(n)) pattern.push(n);
+    }
+
+    message.textContent = "Remember the highlighted tiles!";
+
+    const grid = document.getElementById("memoryGrid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < 9; i++) {
+      const tile = document.createElement("button");
+
+      tile.style.cssText =
+        "height:65px;border:1px solid #475569;border-radius:10px;background:#263650;color:white;font-size:20px;";
+
+      tile.textContent = " ";
+
+      if (pattern.includes(i)) {
+        tile.style.background = "#6366f1";
+      }
+
+      grid.appendChild(tile);
+
+      tile.addEventListener("click", () => {
+        if (selected.includes(i)) return;
+
+        selected.push(i);
+
+        if (!pattern.includes(i)) {
+          tile.style.background = "#dc2626";
+          message.textContent = "Not quite! Try a new round.";
+          return;
+        }
+
+        tile.style.background = "#16a34a";
+
+        if (selected.length === 3) {
+          message.textContent = "Excellent! You remembered all 3 positions.";
+
+          document.getElementById("memoryNext").style.display = "block";
+        }
+      });
+    }
+
+    document.getElementById("memoryNext").style.display = "none";
+
+    setTimeout(() => {
+      for (const tile of grid.children) {
+        tile.style.background = "#263650";
+      }
+
+      message.textContent = "Now select the 3 positions you remember!";
+    }, 1500);
+  }
+
+  area.innerHTML = `
+    <h2 id="brainGameTitle">Memory Matrix</h2>
+    <p id="brainGameMessage">Get ready...</p>
+
+    <div id="memoryGrid"
+      style="display:grid;grid-template-columns:repeat(3,65px);gap:10px;justify-content:center;margin:25px auto;">
+    </div>
+
+    <button id="memoryNext" class="btn"
+      style="display:none;"
+      onclick="startBrainGame('memory')">
+      Next Round →
+    </button>
+  `;
+
+  newRound();
 }
 /* SETTINGS FUNCTIONS */
   /* THEME SETTINGS */
