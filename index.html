@@ -276,6 +276,9 @@ h1 span {color:var(--accent)}
   background:var(--panel2);
   border:1px solid var(--border);
 }
+  body.light-theme .btn.secondary {
+  color:#172033;
+  }
 
 .timer {
   text-align:center;
@@ -398,6 +401,23 @@ textarea {
 .creator-button:hover {
   transform:translateY(-3px);
   border-color:var(--accent);
+}
+  /* ABOUT CREATOR - LIGHT MODE */
+
+body.light-theme .creator-button {
+  background:linear-gradient(120deg,#ffffff,#e2e8f0);
+  border-color:#cbd5e1;
+  color:#172033;
+}
+
+body.light-theme .creator-button small {
+  color:#64748b;
+}
+
+body.light-theme .creator-name {
+  background:linear-gradient(90deg,#312e81,#6366f1,#0284c7);
+  -webkit-background-clip:text;
+  background-clip:text;
 }
 
 .creator-button strong {
