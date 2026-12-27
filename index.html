@@ -19,242 +19,490 @@
   --border:#26354c;
   --green:#34d399;
 }
+
 * {box-sizing:border-box;margin:0;padding:0}
+
 body {
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
   line-height:1.6;
+  overflow-x:hidden;
 }
+
 button,input,textarea {font:inherit}
 button {cursor:pointer}
-.container {max-width:1100px;margin:auto;padding:20px}
+
+.container {
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+/* HEADER */
+
 header {
-  display:flex;justify-content:space-between;
-  align-items:center;padding:15px 20px;
-  border-bottom:1px solid var(--border);
-  position:sticky;top:0;background:#090e1bf2;
-  z-index:10;backdrop-filter:blur(15px);
+  width:100%;
+  min-width:0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  padding:15px 22px;
+  position:sticky;
+  top:0;
+  background:#090e1bf2;
+  z-index:10;
+  backdrop-filter:blur(15px);
 }
-.logo {font-size:21px;font-weight:800;letter-spacing:-1px}
+
+.logo {
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-1px;
+  white-space:nowrap;
+}
+
 .logo span {color:var(--accent)}
-nav {display:flex;gap:17px}
-nav a {color:var(--muted);text-decoration:none;font-size:13px}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  min-width:0;
+}
+
+nav {
+  display:flex;
+  align-items:center;
+  gap:17px;
+}
+
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:13px;
+  white-space:nowrap;
+}
+
 nav a:hover {color:white}
-.hero {padding:45px 0 25px}
-.tag {color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:2px}
-h1 {font-size:clamp(30px,6vw,49px);line-height:1.15;margin:12px 0}
-h1 span {color:var(--accent)}
-.subtitle {color:var(--muted);max-width:600px}
-.grid {
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:17px;margin:22px 0;
-}
-.card {
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:17px;padding:21px;
-}
-.card h2 {font-size:18px;margin-bottom:10px}
-.muted {color:var(--muted);font-size:13px}
-.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
-.stat {
-  background:var(--panel2);border-radius:12px;
-  padding:13px;text-align:center;
-}
-.stat strong {font-size:23px;display:block}
-.stat small {color:var(--muted)}
-.section-title {font-size:23px;margin:35px 0 15px}
-.btn {
-  border:0;border-radius:10px;padding:11px 16px;
-  color:white;background:#6366f1;font-weight:bold;
-}
-.btn:hover {filter:brightness(1.15)}
-.btn.secondary {background:var(--panel2);border:1px solid var(--border)}
-.timer {
-  text-align:center;padding:15px 0;
-}
-.time {
-  font-size:clamp(43px,10vw,68px);
-  font-weight:800;font-variant-numeric:tabular-nums;
-  margin:10px 0;
-}
-.timer-controls {display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
-input,textarea {
-  width:100%;padding:12px;margin:7px 0;
-  color:white;background:#0b1424;
-  border:1px solid var(--border);border-radius:9px;
-  outline:none;
-}
-input:focus,textarea:focus {border-color:var(--accent)}
-.task {
-  display:flex;align-items:center;gap:10px;
-  padding:12px 0;border-bottom:1px solid var(--border);
-}
-.task input {width:17px;margin:0}
-.task.done span {text-decoration:line-through;color:var(--muted)}
-.task span {flex:1;overflow-wrap:anywhere}
-.delete {background:none;border:0;color:#f87171;font-size:18px}
-.habit-row {
-  display:flex;justify-content:space-between;
-  align-items:center;padding:13px 0;
-  border-bottom:1px solid var(--border);
-}
-.habit-row input {width:19px;margin:0}
-textarea {min-height:120px;resize:vertical}
-.progress {
-  height:9px;background:#26354c;
-  border-radius:20px;overflow:hidden;margin:12px 0;
-}
-.progress div {
-  height:100%;background:linear-gradient(90deg,#818cf8,#38bdf8);
-  width:0%;transition:width .3s;
-}
-.dashboard {margin-bottom:40px}
-.creator-area {
-  margin-top:55px;padding:35px 15px;
-  border-top:1px solid var(--border);
-  text-align:center;
-}
-.creator-button {
-  width:100%;max-width:650px;padding:23px;
-  background:linear-gradient(120deg,#17243a,#222d52);
-  border:1px solid #39486b;border-radius:16px;
-  color:white;text-align:center;
-  transition:.3s;
-}
-.creator-button:hover {
-  transform:translateY(-3px);
-  border-color:var(--accent);
-}
-.creator-button strong {
-  display:block;font-size:23px;letter-spacing:3px;
-}
-.creator-button small {color:var(--muted)}
-.creator-content {
-  display:none;max-width:700px;margin:25px auto 0;
-  padding:28px 20px;background:var(--panel);
-  border:1px solid var(--border);border-radius:22px;
-  animation:appear .6s ease;
-}
-.creator-content.show {display:block}
-@keyframes appear {
-  from {opacity:0;transform:translateY(20px)}
-  to {opacity:1;transform:translateY(0)}
-}
-.creator-photo {
-  width:min(75%,270px);aspect-ratio:1;
-  object-fit:cover;border-radius:20px;
-  border:3px solid #818cf8;
-  box-shadow:0 0 35px #818cf833;
-}
-.creator-name {
-  font-size:clamp(25px,6vw,38px);
-  font-weight:900;letter-spacing:1px;
-  margin-top:22px;
-  background:linear-gradient(90deg,#fff,#a5b4fc,#38bdf8);
-  -webkit-background-clip:text;
-  background-clip:text;color:transparent;
-  animation:appear 1s ease;
-}
-.creator-role {color:var(--accent);margin:8px 0}
-.creator-description {
-  color:var(--muted);max-width:500px;
-  margin:15px auto;font-size:14px;
-}
-.creator-line {
-  width:60px;height:3px;background:var(--accent);
-  margin:18px auto;border-radius:10px;
-}
-footer {
-  text-align:center;color:var(--muted);
-  padding:30px 10px;border-top:1px solid var(--border);
-  font-size:12px;
-}
-@media(max-width:650px) {
-  nav {gap:10px}
-  nav a {font-size:11px}
-  .grid {grid-template-columns:1fr}
-  .container {padding:15px}
-  .hero {padding-top:32px}
-}
-  /* SETTINGS BUTTON */
+
+/* ICON-ONLY SETTINGS BUTTON */
 
 .settings-button {
-  background: #17243a;
-  color: white;
-  border: 1px solid #26354c;
-  border-radius: 9px;
-  padding: 7px 11px;
-  font-size: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  background:transparent;
+  color:white;
+  border:0;
+  border-radius:50%;
+  font-size:23px;
+  transition:background .2s, transform .2s;
+}
+
+.settings-button:hover {
+  background:#17243a;
+  transform:rotate(25deg);
 }
 
 /* SETTINGS POPUP */
 
 .settings-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.75);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  z-index:1000;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
 }
 
-.settings-overlay.show {
-  display: flex;
-}
+.settings-overlay.show {display:flex}
 
 .settings-modal {
-  width: 100%;
-  max-width: 420px;
-  background: #111a2b;
-  border: 1px solid #26354c;
-  border-radius: 18px;
-  padding: 23px;
-  color: white;
-  box-shadow: 0 20px 60px #0009;
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:23px;
+  color:white;
+  box-shadow:0 20px 60px #0009;
+  animation:appear .25s ease;
 }
 
 .settings-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
 }
 
-.settings-header h2 {
-  font-size: 21px;
-}
+.settings-header h2 {font-size:21px}
 
 .settings-header button {
-  background: #26354c;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 5px 12px;
-  font-size: 22px;
+  background:var(--panel2);
+  color:white;
+  border:0;
+  border-radius:8px;
+  padding:5px 12px;
+  font-size:22px;
 }
 
 .settings-modal p {
-  color: #94a3b8;
-  font-size: 13px;
+  color:var(--muted);
+  font-size:13px;
 }
 
 .setting-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 22px;
-  padding: 14px;
-  background: #17243a;
-  border-radius: 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:22px;
+  padding:14px;
+  background:var(--panel2);
+  border-radius:10px;
 }
 
 .setting-item input {
-  width: 20px;
-  margin: 0;
-  accent-color: #818cf8;
+  width:20px;
+  margin:0;
+  accent-color:var(--accent);
+}
+
+/* MAIN CONTENT */
+
+.hero {padding:45px 0 25px}
+
+.tag {
+  color:var(--accent);
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+h1 {
+  font-size:clamp(30px,6vw,49px);
+  line-height:1.15;
+  margin:12px 0;
+}
+
+h1 span {color:var(--accent)}
+
+.subtitle {
+  color:var(--muted);
+  max-width:600px;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin:22px 0;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:21px;
+}
+
+.card h2 {
+  font-size:18px;
+  margin-bottom:10px;
+}
+
+.muted {
+  color:var(--muted);
+  font-size:13px;
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-top:20px;
+}
+
+.stat {
+  background:var(--panel2);
+  border-radius:12px;
+  padding:13px;
+  text-align:center;
+}
+
+.stat strong {
+  font-size:23px;
+  display:block;
+}
+
+.stat small {color:var(--muted)}
+
+.section-title {
+  font-size:23px;
+  margin:35px 0 15px;
+}
+
+.btn {
+  border:0;
+  border-radius:10px;
+  padding:11px 16px;
+  color:white;
+  background:#6366f1;
+  font-weight:bold;
+}
+
+.btn:hover {filter:brightness(1.15)}
+
+.btn.secondary {
+  background:var(--panel2);
+  border:1px solid var(--border);
+}
+
+.timer {
+  text-align:center;
+  padding:15px 0;
+}
+
+.time {
+  font-size:clamp(43px,10vw,68px);
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  margin:10px 0;
+}
+
+.timer-controls {
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+input,textarea {
+  width:100%;
+  padding:12px;
+  margin:7px 0;
+  color:white;
+  background:#0b1424;
+  border:1px solid var(--border);
+  border-radius:9px;
+  outline:none;
+}
+
+input:focus,textarea:focus {border-color:var(--accent)}
+
+.task {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.task input {
+  width:17px;
+  margin:0;
+}
+
+.task.done span {
+  text-decoration:line-through;
+  color:var(--muted);
+}
+
+.task span {
+  flex:1;
+  overflow-wrap:anywhere;
+}
+
+.delete {
+  background:none;
+  border:0;
+  color:#f87171;
+  font-size:18px;
+}
+
+.habit-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.habit-row input {
+  width:19px;
+  margin:0;
+}
+
+textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+.progress {
+  height:9px;
+  background:#26354c;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
+}
+
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#818cf8,#38bdf8);
+  width:0%;
+  transition:width .3s;
+}
+
+.dashboard {margin-bottom:40px}
+
+/* ABOUT CREATOR */
+
+.creator-area {
+  margin-top:55px;
+  padding:35px 15px;
+  border-top:1px solid var(--border);
+  text-align:center;
+}
+
+.creator-button {
+  width:100%;
+  max-width:650px;
+  padding:23px;
+  background:linear-gradient(120deg,#17243a,#222d52);
+  border:1px solid #39486b;
+  border-radius:16px;
+  color:white;
+  text-align:center;
+  transition:.3s;
+}
+
+.creator-button:hover {
+  transform:translateY(-3px);
+  border-color:var(--accent);
+}
+
+.creator-button strong {
+  display:block;
+  font-size:23px;
+  letter-spacing:3px;
+}
+
+.creator-button small {color:var(--muted)}
+
+.creator-content {
+  display:none;
+  max-width:700px;
+  margin:25px auto 0;
+  padding:28px 20px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:22px;
+  animation:appear .6s ease;
+}
+
+.creator-content.show {display:block}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.creator-photo {
+  width:min(75%,270px);
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:20px;
+  border:3px solid #818cf8;
+  box-shadow:0 0 35px #818cf833;
+}
+
+.creator-name {
+  font-size:clamp(25px,6vw,38px);
+  font-weight:900;
+  letter-spacing:1px;
+  margin-top:22px;
+  background:linear-gradient(90deg,#fff,#a5b4fc,#38bdf8);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:appear 1s ease;
+}
+
+.creator-role {
+  color:var(--accent);
+  margin:8px 0;
+}
+
+.creator-description {
+  color:var(--muted);
+  max-width:500px;
+  margin:15px auto;
+  font-size:14px;
+}
+
+.creator-line {
+  width:60px;
+  height:3px;
+  background:var(--accent);
+  margin:18px auto;
+  border-radius:10px;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px 10px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+}
+
+/* MOBILE HEADER */
+
+@media(max-width:650px) {
+  header {
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    padding:13px 15px;
+  }
+
+  .logo {font-size:20px}
+
+  .header-right {
+    width:100%;
+    justify-content:space-between;
+    gap:8px;
+  }
+
+  nav {
+    flex:1;
+    min-width:0;
+    gap:clamp(8px,3vw,15px);
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:3px 0;
+  }
+
+  nav::-webkit-scrollbar {display:none}
+
+  nav a {font-size:12px}
+
+  .settings-button {
+    width:34px;
+    height:34px;
+    font-size:22px;
+  }
+
+  .grid {grid-template-columns:1fr}
+  .container {padding:15px}
+  .hero {padding-top:32px}
 }
 </style>
 </head>
@@ -263,34 +511,46 @@ footer {
 
 <header>
   <div class="logo">FOCUS<span>FLOW.</span></div>
-<nav>
-  <a href="#dashboard">Home</a>
-  <a href="#focus">Focus</a>
-  <a href="#tasks">Tasks</a>
-  <a href="#habits">Habits</a>
-  <button class="settings-button" onclick="openSettings()">
-    ⚙ Settings
-  </button>
-</nav>
+
+  <div class="header-right">
+    <nav>
+      <a href="#dashboard">Home</a>
+      <a href="#focus">Focus</a>
+      <a href="#tasks">Tasks</a>
+      <a href="#habits">Habits</a>
+    </nav>
+
+    <button
+      class="settings-button"
+      onclick="openSettings()"
+      aria-label="Open settings"
+      title="Settings">
+      ⚙
+    </button>
+  </div>
 </header>
 
-  <div class="settings-overlay" id="settingsOverlay">
+<!-- SETTINGS POPUP -->
+
+<div class="settings-overlay" id="settingsOverlay"
+     onclick="handleSettingsBackdrop(event)">
   <div class="settings-modal">
 
     <div class="settings-header">
       <h2>⚙ Settings</h2>
-      <button onclick="closeSettings()">×</button>
+      <button onclick="closeSettings()" aria-label="Close settings">×</button>
     </div>
 
     <p>Customize your FocusFlow experience.</p>
 
     <div class="setting-item">
       <span>Sound Effects</span>
-      <input type="checkbox" id="soundToggle" checked>
+      <input type="checkbox" id="soundToggle">
     </div>
 
   </div>
-  </div>
+</div>
+
 <main class="container">
 
 <section class="hero" id="dashboard">
@@ -323,11 +583,13 @@ footer {
     <p class="tag">DEEP WORK SESSION</p>
     <div class="time" id="timer">25:00</div>
     <p class="muted" id="timerStatus">Ready to focus?</p>
+
     <div class="timer-controls">
       <button class="btn" id="startBtn" onclick="startTimer()">Start</button>
       <button class="btn secondary" onclick="pauseTimer()">Pause</button>
       <button class="btn secondary" onclick="resetTimer()">Reset</button>
     </div>
+
     <div style="margin-top:20px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap">
       <button class="btn secondary" onclick="setTimer(25)">25 min</button>
       <button class="btn secondary" onclick="setTimer(45)">45 min</button>
@@ -368,10 +630,11 @@ footer {
   </div>
 </section>
 
-<!-- ABOUT CREATOR: BOTTOM OF DASHBOARD -->
+<!-- ABOUT CREATOR -->
 
 <section class="creator-area" id="about">
   <p class="tag">THE PERSON BEHIND THE PLATFORM</p>
+
   <button class="creator-button"
           onclick="toggleCreator()"
           aria-expanded="false"
@@ -434,11 +697,44 @@ const getData = (key, fallback) => {
     return fallback;
   }
 };
-  // SOUND EFFECTS
+
+/* SETTINGS FUNCTIONS */
+
+let soundEnabled = getData("ff_sound", true);
+
+const soundToggle = document.getElementById("soundToggle");
+soundToggle.checked = soundEnabled;
+
+soundToggle.addEventListener("change", () => {
+  soundEnabled = soundToggle.checked;
+  localStorage.setItem("ff_sound", JSON.stringify(soundEnabled));
+});
+
+function openSettings() {
+  document.getElementById("settingsOverlay").classList.add("show");
+}
+
+function closeSettings() {
+  document.getElementById("settingsOverlay").classList.remove("show");
+}
+
+function handleSettingsBackdrop(event) {
+  if (event.target.id === "settingsOverlay") {
+    closeSettings();
+  }
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeSettings();
+});
+
+/* SOUND EFFECTS */
 
 let audioContext;
 
 function playSound(type) {
+  if (!soundEnabled) return;
+
   const AudioContextClass =
     window.AudioContext || window.webkitAudioContext;
 
@@ -486,7 +782,10 @@ function playSound(type) {
   }
 }
 
+/* TASKS AND HABITS */
+
 let tasks = getData("ff_tasks", []);
+
 let habits = getData("ff_habits", [
   {name:"Read and learn",done:false},
   {name:"Complete important work",done:false},
@@ -503,46 +802,59 @@ function save() {
 function renderTasks() {
   const list=document.getElementById("taskList");
   list.innerHTML="";
+
   tasks.forEach((task,index)=>{
     const row=document.createElement("div");
     row.className="task"+(task.done?" done":"");
+
     const checkbox=document.createElement("input");
     checkbox.type="checkbox";
     checkbox.checked=task.done;
+
     checkbox.onchange=()=>{
-  tasks[index].done=checkbox.checked;
+      tasks[index].done=checkbox.checked;
 
-  if (checkbox.checked) {
-    playSound("task");
-  }
+      if (checkbox.checked) {
+        playSound("task");
+      }
 
-  save();
-  renderTasks();
-  updateStats();
-};
+      save();
+      renderTasks();
+      updateStats();
+    };
+
     const span=document.createElement("span");
     span.textContent=task.name;
+
     const del=document.createElement("button");
     del.className="delete";
     del.textContent="×";
     del.setAttribute("aria-label","Delete task");
+
     del.onclick=()=>{
       tasks.splice(index,1);
-      save();renderTasks();updateStats();
+      save();
+      renderTasks();
+      updateStats();
     };
+
     row.append(checkbox,span,del);
     list.appendChild(row);
   });
+
   updateStats();
 }
 
 function addTask() {
   const input=document.getElementById("taskInput");
   const value=input.value.trim();
+
   if(!value)return;
+
   tasks.push({name:value,done:false});
   input.value="";
-  save();renderTasks();
+  save();
+  renderTasks();
 }
 
 document.getElementById("taskInput").addEventListener("keydown",e=>{
@@ -552,38 +864,53 @@ document.getElementById("taskInput").addEventListener("keydown",e=>{
 function renderHabits() {
   const list=document.getElementById("habitList");
   list.innerHTML="";
+
   habits.forEach((habit,index)=>{
     const row=document.createElement("div");
     row.className="habit-row";
+
     const name=document.createElement("span");
     name.textContent=habit.name;
+
     const check=document.createElement("input");
     check.type="checkbox";
     check.checked=habit.done;
+
     check.onchange=()=>{
       habits[index].done=check.checked;
-      save();renderHabits();updateStats();
+      save();
+      renderHabits();
+      updateStats();
     };
+
     row.append(name,check);
     list.appendChild(row);
   });
+
   const done=habits.filter(h=>h.done).length;
-  const percentage=habits.length?Math.round(done/habits.length*100):0;
+  const percentage=habits.length
+    ? Math.round(done/habits.length*100)
+    : 0;
+
   document.getElementById("habitProgress").style.width=percentage+"%";
-  document.getElementById("habitPercentage").textContent=percentage+"% completed";
+  document.getElementById("habitPercentage").textContent=
+    percentage+"% completed";
+
   updateStats();
 }
 
 function updateStats() {
   document.getElementById("taskCount").textContent=
     tasks.filter(t=>t.done).length;
+
   document.getElementById("habitCount").textContent=
     habits.filter(h=>h.done).length;
+
   document.getElementById("focusCount").textContent=
     getData("ff_focus",0);
 }
 
-// FOCUS TIMER
+/* FOCUS TIMER */
 
 let remaining=25*60;
 let interval=null;
@@ -592,6 +919,7 @@ let totalMinutes=25;
 function displayTimer() {
   const mins=Math.floor(remaining/60);
   const secs=remaining%60;
+
   document.getElementById("timer").textContent=
     String(mins).padStart(2,"0")+":"+
     String(secs).padStart(2,"0");
@@ -599,8 +927,12 @@ function displayTimer() {
 
 function startTimer() {
   if(interval!==null)return;
+
   playSound("start");
-  document.getElementById("timerStatus").textContent="Stay focused. Keep going.";
+
+  document.getElementById("timerStatus").textContent=
+    "Stay focused. Keep going.";
+
   interval=setInterval(()=>{
     if(remaining>0){
       remaining--;
@@ -608,9 +940,17 @@ function startTimer() {
     } else {
       clearInterval(interval);
       interval=null;
+
       const previous=getData("ff_focus",0);
-      localStorage.setItem("ff_focus",JSON.stringify(previous+totalMinutes));
-      document.getElementById("timerStatus").textContent="Session complete! Well done.";
+
+      localStorage.setItem(
+        "ff_focus",
+        JSON.stringify(previous+totalMinutes)
+      );
+
+      document.getElementById("timerStatus").textContent=
+        "Session complete! Well done.";
+
       updateStats();
       alert("Focus session completed!");
     }
@@ -620,14 +960,18 @@ function startTimer() {
 function pauseTimer() {
   clearInterval(interval);
   interval=null;
-  document.getElementById("timerStatus").textContent="Timer paused.";
+
+  document.getElementById("timerStatus").textContent=
+    "Timer paused.";
 }
 
 function resetTimer() {
   pauseTimer();
   remaining=totalMinutes*60;
   displayTimer();
-  document.getElementById("timerStatus").textContent="Ready to focus?";
+
+  document.getElementById("timerStatus").textContent=
+    "Ready to focus?";
 }
 
 function setTimer(minutes) {
@@ -635,30 +979,41 @@ function setTimer(minutes) {
   totalMinutes=minutes;
   remaining=minutes*60;
   displayTimer();
-  document.getElementById("timerStatus").textContent="New session selected.";
+
+  document.getElementById("timerStatus").textContent=
+    "New session selected.";
 }
 
-// PERSONAL NOTES
+/* PERSONAL NOTES */
 
 const notes=document.getElementById("notes");
+
 notes.value=localStorage.getItem("ff_notes")||"";
+
 notes.addEventListener("input",()=>{
   localStorage.setItem("ff_notes",notes.value);
-  document.getElementById("saveStatus").textContent="Saved automatically.";
+
+  document.getElementById("saveStatus").textContent=
+    "Saved automatically.";
 });
 
-// ABOUT CREATOR
+/* ABOUT CREATOR */
 
 function toggleCreator() {
   const content=document.getElementById("creatorContent");
   const button=document.getElementById("creatorToggle");
+
   const opened=content.classList.toggle("show");
+
   button.setAttribute("aria-expanded",String(opened));
+
   button.querySelector("small").textContent=
-    opened?"Close creator profile ↑":"Discover the vision behind this platform ↓";
+    opened
+      ? "Close creator profile ↑"
+      : "Discover the vision behind this platform ↓";
 }
 
-// INITIALIZE
+/* INITIALIZE */
 
 renderTasks();
 renderHabits();
