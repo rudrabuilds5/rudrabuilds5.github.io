@@ -19,6 +19,18 @@
   --border:#26354c;
   --green:#34d399;
 }
+  /* LIGHT MODE */
+
+body.light-theme {
+  --bg:#f1f5f9;
+  --panel:#ffffff;
+  --panel2:#e2e8f0;
+  --text:#172033;
+  --muted:#64748b;
+  --accent:#6366f1;
+  --accent2:#0284c7;
+  --border:#cbd5e1;
+}
 
 * {box-sizing:border-box;margin:0;padding:0}
 
@@ -547,6 +559,10 @@ footer {
       <span>Sound Effects</span>
       <input type="checkbox" id="soundToggle">
     </div>
+    <div class="setting-item">
+  <span>Light Mode</span>
+  <input type="checkbox" id="themeToggle">
+    </div>
 
   </div>
 </div>
@@ -699,6 +715,26 @@ const getData = (key, fallback) => {
 };
 
 /* SETTINGS FUNCTIONS */
+  /* THEME SETTINGS */
+
+const themeToggle = document.getElementById("themeToggle");
+
+let lightMode = getData("ff_theme", false);
+
+function applyTheme() {
+  document.body.classList.toggle("light-theme", lightMode);
+  themeToggle.checked = lightMode;
+}
+
+themeToggle.addEventListener("change", () => {
+  lightMode = themeToggle.checked;
+
+  localStorage.setItem("ff_theme", JSON.stringify(lightMode));
+
+  applyTheme();
+});
+
+applyTheme();
 
 let soundEnabled = getData("ff_sound", true);
 
