@@ -942,11 +942,14 @@ function renderHabits() {
     check.checked=habit.done;
 
     check.onchange=()=>{
-      habits[index].done=check.checked;
-      save();
-      renderHabits();
-      updateStats();
-    };
+  habits[index].done=check.checked;
+
+  playSound("task");
+
+  save();
+  renderHabits();
+  updateStats();
+};
 
     row.append(name,check);
     list.appendChild(row);
