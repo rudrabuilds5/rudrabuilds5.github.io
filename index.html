@@ -618,83 +618,7 @@ footer {
     </div>
   </div>
 </section>
-<!-- BRAIN GYM DASHBOARD CARD -->
 
-<section class="card" style="margin:25px 0;text-align:center;">
-  <div style="font-size:35px;">🧠</div>
-  <h2>Brain Gym</h2>
-  <p class="muted">
-    Train your memory, focus and logical thinking.
-  </p>
-  <button class="btn" onclick="openBrainGym()">
-    Start Training →
-  </button>
-</section><!-- BRAIN GYM FULL SCREEN -->
-
-<section id="brainGymScreen"
-         style="display:none;min-height:100vh;">
-
-  <div class="container">
-
-    <button class="btn secondary"
-            onclick="closeBrainGym()">
-      ← Back to Dashboard
-    </button>
-
-    <div class="hero">
-      <div class="tag">TRAIN YOUR THINKING</div>
-      <h1>Welcome to <span>Brain Gym.</span></h1>
-      <p class="subtitle">
-        Challenge your mind with four interactive games.
-      </p>
-    </div>
-
-    <div class="grid">
-
-      <div class="card">
-        <h2>🧩 Memory Matrix</h2>
-        <p class="muted">Remember patterns and test your memory.</p>
-        <button class="btn" onclick="startBrainGame('memory')">
-          Play Game
-        </button>
-      </div>
-
-      <div class="card">
-        <h2>🔢 Number Logic</h2>
-        <p class="muted">Find missing numbers and solve sequences.</p>
-        <button class="btn" onclick="startBrainGame('logic')">
-          Play Game
-        </button>
-      </div>
-
-      <div class="card">
-        <h2>🎯 Focus Clash</h2>
-        <p class="muted">Challenge your attention and concentration.</p>
-        <button class="btn" onclick="startBrainGame('focus')">
-          Play Game
-        </button>
-      </div>
-
-      <div class="card">
-        <h2>➗ Mental Math</h2>
-        <p class="muted">Solve quick mathematical challenges.</p>
-        <button class="btn" onclick="startBrainGame('math')">
-          Play Game
-        </button>
-      </div>
-
-    </div>
-
-    <div id="brainGameArea" class="card"
-         style="display:none;margin-top:25px;">
-      <h2 id="brainGameTitle">Game</h2>
-      <p id="brainGameMessage" class="muted">
-        Your game will appear here.
-      </p>
-    </div>
-
-  </div>
-</section>
 <section id="focus">
   <h2 class="section-title">Focus Zone</h2>
   <div class="card timer">
@@ -799,7 +723,72 @@ footer {
 </section>
 
 </main>
+<!-- BRAIN GYM FULL SCREEN -->
 
+<section id="brainGymScreen"
+         style="display:none;min-height:100vh;">
+
+  <div class="container">
+
+    <button class="btn secondary"
+            onclick="closeBrainGym()">
+      ← Back to Dashboard
+    </button>
+
+    <div class="hero">
+      <div class="tag">TRAIN YOUR THINKING</div>
+      <h1>Welcome to <span>Brain Gym.</span></h1>
+      <p class="subtitle">
+        Challenge your mind with four interactive games.
+      </p>
+    </div>
+
+    <div class="grid">
+
+      <div class="card">
+        <h2>🧩 Memory Matrix</h2>
+        <p class="muted">Remember patterns and test your memory.</p>
+        <button class="btn" onclick="startBrainGame('memory')">
+          Play Game
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>🔢 Number Logic</h2>
+        <p class="muted">Find missing numbers and solve sequences.</p>
+        <button class="btn" onclick="startBrainGame('logic')">
+          Play Game
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>🎯 Focus Clash</h2>
+        <p class="muted">Challenge your attention and concentration.</p>
+        <button class="btn" onclick="startBrainGame('focus')">
+          Play Game
+        </button>
+      </div>
+
+      <div class="card">
+        <h2>➗ Mental Math</h2>
+        <p class="muted">Solve quick mathematical challenges.</p>
+        <button class="btn" onclick="startBrainGame('math')">
+          Play Game
+        </button>
+      </div>
+
+    </div>
+
+    <div id="brainGameArea" class="card"
+         style="display:none;margin-top:25px;">
+      <h2 id="brainGameTitle">Game</h2>
+      <p id="brainGameMessage" class="muted">
+        Your game will appear here.
+      </p>
+    </div>
+
+  </div>
+</section>
 <footer>
   FOCUSFLOW · YOUR JOURNEY, YOUR PROGRESS.
   <br><br>
