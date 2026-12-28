@@ -774,8 +774,8 @@ footer {
       <div class="card">
         <h2>🎯 Focus Clash</h2>
         <p class="muted">Challenge your attention and concentration.</p>
-        <button class="btn" onclick="startBrainGame('focus')">
-          Play Game
+        <button class="btn" onclick="startFocusClash()">
+  Play Game
         </button>
       </div>
 
@@ -1129,6 +1129,334 @@ function startNumberLogic() {
       startNumberLogic();
     });
   }
+}
+
+function startFocusClash() {
+  const area = document.getElementById("brainGameArea");
+  area.style.display = "block";
+
+  let timer = null;
+  let round = 0;
+  let score = 0;
+  let mistakes = 0;
+  let correct = 0;
+  let locked = false;
+  let mode = "speed";
+  let roundStarted = 0;
+  let totalTime = 0;
+
+  const TOTAL_ROUNDS = 20;
+
+  const symbolFamilies = [
+    ["◆", "◇", "◈", "◊", "⬖", "⬗"],
+    ["●", "○", "◉", "◎", "⊙", "◌"],
+    ["■", "□", "▣", "▢", "▪", "▫"],
+    ["▲", "△", "▴", "▵", "◬", "◭"],
+    ["★", "☆", "✦", "✧", "✩", "✪"],
+    ["✚", "✛", "✜", "✢", "✣", "✤"]
+  ];
+
+  function stopTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function getBest(key) {
+    return Number(localStorage.getItem(key)) || 0;
+  }
+
+  function saveBest(key, value) {
+    const oldBest = getBest(key);
+    if (value > oldBest) {
+      localStorage.setItem(key, String(value));
+      return value;
+    }
+    return oldBest;
+  }
+
+  function shuffle(array) {
+    const result = [...array];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+
+  function showMenu() {
+    stopTimer();
+
+    area.innerHTML = `
+      <h2>🎯 Focus Clash</h2>
+      <p>Hard Mode Only — choose your challenge.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;">
+        <div class="card">
+          <h3>⚡ Speed Challenge</h3>
+          <p>Find the target before the timer runs out.</p>
+          <p><b>20 rounds · 3 seconds each · 24 symbols</b></p>
+          <button class="btn" id="startSpeed">Start Speed</button>
+        </div>
+
+        <div class="card">
+          <h3>🧠 Accuracy Challenge</h3>
+          <p>Find the target carefully. You have only two mistakes available.</p>
+          <p><b>20 rounds · 36 symbols · No timer</b></p>
+          <button class="btn" id="startAccuracy">Start Accuracy</button>
+        </div>
+      </div>
+
+      <p>Speed best: <b>${getBest("ff_fc_speed")}</b></p>
+      <p>Accuracy best: <b>${getBest("ff_fc_accuracy")}</b></p>
+    `;
+
+    area.querySelector("#startSpeed").addEventListener("click", () => {
+      startMode("speed");
+    });
+
+    area.querySelector("#startAccuracy").addEventListener("click", () => {
+      startMode("accuracy");
+    });
+  }
+
+  function startMode(selectedMode) {
+    stopTimer();
+
+    mode = selectedMode;
+    round = 0;
+    score = 0;
+    mistakes = 0;
+    correct = 0;
+    totalTime = 0;
+
+    showRound();
+  }
+
+  function showRound() {
+    stopTimer();
+
+    if (round >= TOTAL_ROUNDS) {
+      showResults();
+      return;
+    }
+
+    locked = false;
+
+    const family = symbolFamilies[
+      Math.floor(Math.random() * symbolFamilies.length)
+    ];
+
+    const target = family[
+      Math.floor(Math.random() * family.length)
+    ];
+
+    const distractors = family.filter(s => s !== target);
+    const gridSize = mode === "speed" ? 24 : 36;
+
+    const cells = Array.from({ length: gridSize }, () => ({
+      symbol: distractors[
+        Math.floor(Math.random() * distractors.length)
+      ],
+      target: false
+    }));
+
+    const targetIndex = Math.floor(Math.random() * gridSize);
+
+    cells[targetIndex] = {
+      symbol: target,
+      target: true
+    };
+
+    const shuffledCells = shuffle(cells);
+
+    // Find the target's new position after shuffling.
+    const correctIndex = shuffledCells.findIndex(cell => cell.target);
+
+    area.innerHTML = `
+      <h2>🎯 Focus Clash</h2>
+
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <p>Round <b>${round + 1} / ${TOTAL_ROUNDS}</b></p>
+        <p>Score: <b>${score}</b></p>
+        <p>Mistakes: <b>${mistakes}</b></p>
+      </div>
+
+      <div style="height:7px;background:#333;border-radius:10px;overflow:hidden;">
+        <div style="height:7px;width:${(round / TOTAL_ROUNDS) * 100}%;background:#38bdf8;"></div>
+      </div>
+
+      <div style="text-align:center;margin:20px 0;">
+        <p>FIND THIS SYMBOL</p>
+        <div style="font-size:48px;font-weight:bold;">${target}</div>
+        <p id="fcTimer" style="font-size:24px;font-weight:bold;">
+          ${mode === "speed" ? "3.0 seconds" : "No time limit"}
+        </p>
+      </div>
+
+      <div id="fcGrid"
+        style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;max-width:430px;margin:auto;">
+        ${shuffledCells.map((cell, i) => `
+          <button
+            class="btn"
+            data-index="${i}"
+            style="min-width:0;aspect-ratio:1/1;padding:0;font-size:clamp(17px,5vw,27px);">
+            ${cell.symbol}
+          </button>
+        `).join("")}
+      </div>
+
+      <p id="fcFeedback" style="text-align:center;margin-top:18px;"></p>
+      <p style="text-align:center;">
+        Correct: ${correct} / ${round + 1}
+      </p>
+    `;
+
+    area.querySelectorAll("#fcGrid button").forEach(button => {
+      button.addEventListener("click", () => {
+        if (locked) return;
+
+        const selectedIndex = Number(button.dataset.index);
+
+        if (selectedIndex === correctIndex) {
+          finishRound(true);
+        } else {
+          finishRound(false);
+        }
+      });
+    });
+
+    if (mode === "speed") {
+      startTimer();
+    }
+  }
+
+  function startTimer() {
+    let remaining = 3000;
+    roundStarted = Date.now();
+
+    timer = setInterval(() => {
+      remaining = 3000 - (Date.now() - roundStarted);
+
+      const timerDisplay = area.querySelector("#fcTimer");
+
+      if (!timerDisplay) {
+        stopTimer();
+        return;
+      }
+
+      timerDisplay.textContent =
+        Math.max(0, remaining / 1000).toFixed(1) + " seconds";
+
+      if (remaining <= 0) {
+        stopTimer();
+        finishRound(false, true);
+      }
+    }, 50);
+  }
+
+  function finishRound(isCorrect, timedOut = false) {
+    if (locked) return;
+
+    locked = true;
+    stopTimer();
+
+    const elapsed = mode === "speed"
+      ? Date.now() - roundStarted
+      : 0;
+
+    if (mode === "speed") {
+      totalTime += Math.min(elapsed, 3000);
+    }
+
+    const feedback = area.querySelector("#fcFeedback");
+
+    if (isCorrect) {
+      score += 5;
+      correct++;
+      feedback.textContent = "✓ Correct! +5 points";
+      feedback.style.color = "#22c55e";
+    } else {
+      score -= timedOut ? 1 : 2;
+
+      if (mode === "accuracy") {
+        mistakes++;
+      }
+
+      feedback.textContent = timedOut
+        ? "Time's up! -1 point"
+        : "Incorrect! -2 points";
+
+      feedback.style.color = "#ef4444";
+    }
+
+    area.querySelectorAll("#fcGrid button").forEach(button => {
+      button.disabled = true;
+      button.style.opacity = "0.65";
+    });
+
+    const nextButton = document.createElement("button");
+    nextButton.className = "btn";
+    nextButton.style.marginTop = "15px";
+    nextButton.textContent = "Next Round";
+
+    nextButton.addEventListener("click", () => {
+      round++;
+
+      if (mode === "accuracy" && mistakes >= 3) {
+        showResults(true);
+      } else {
+        showRound();
+      }
+    });
+
+    feedback.after(nextButton);
+  }
+
+  function showResults(endedEarly = false) {
+    stopTimer();
+
+    const bestKey = mode === "speed"
+      ? "ff_fc_speed"
+      : "ff_fc_accuracy";
+
+    const previousBest = getBest(bestKey);
+    const best = saveBest(bestKey, score);
+    const isNewBest = score > previousBest;
+
+    area.innerHTML = `
+      <h2>🏆 ${endedEarly ? "Challenge Over!" : "Challenge Complete!"}</h2>
+
+      <div style="text-align:center;margin:25px 0;">
+        <h1 style="font-size:48px;">${score}</h1>
+        <p>Final Score</p>
+      </div>
+
+      <div class="card">
+        <p>Mode: <b>${mode === "speed" ? "Speed Challenge" : "Accuracy Challenge"}</b></p>
+        <p>Rounds completed: <b>${round + 1 > TOTAL_ROUNDS ? TOTAL_ROUNDS : round + 1}</b></p>
+        <p>Correct answers: <b>${correct}</b></p>
+        <p>Mistakes: <b>${mistakes}</b></p>
+        ${mode === "speed"
+          ? `<p>Time spent: <b>${(totalTime / 1000).toFixed(1)} seconds</b></p>`
+          : ""}
+        <p>Personal best: <b>${best}</b></p>
+        <p>${isNewBest ? "🌟 New personal best!" : "Keep practising to beat your best!"}</p>
+      </div>
+
+      <button class="btn" id="fcReplay">Play Again</button>
+      <button class="btn" id="fcMenu" style="margin-left:8px;">Choose Mode</button>
+    `;
+
+    area.querySelector("#fcReplay").addEventListener("click", () => {
+      startMode(mode);
+    });
+
+    area.querySelector("#fcMenu").addEventListener("click", showMenu);
+  }
+
+  showMenu();
 }
 
 /* SETTINGS FUNCTIONS */
