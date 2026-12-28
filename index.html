@@ -307,7 +307,62 @@ h1 span {color:var(--accent)}
   gap:9px;
   flex-wrap:wrap;
 }
+/* CUSTOM TIMER PICKER */
 
+.custom-timer {
+  margin-top:25px;
+  padding:18px 10px;
+  border-top:1px solid var(--border);
+}
+
+.time-picker {
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin:18px 0;
+}
+
+.time-column {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+
+.time-column label {
+  color:var(--muted);
+  font-size:12px;
+  font-weight:bold;
+}
+
+.time-column select {
+  width:75px;
+  height:135px;
+  padding:5px;
+  text-align:center;
+  color:var(--text);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:20px;
+  scrollbar-width:thin;
+}
+
+.time-column option {
+  padding:7px;
+  background:var(--panel2);
+  color:var(--text);
+}
+
+@media(max-width:400px) {
+  .time-picker {
+    gap:10px;
+  }
+
+  .time-column select {
+    width:68px;
+  }
+  }
 input,textarea {
   width:100%;
   padding:12px;
@@ -642,10 +697,29 @@ footer {
       <button class="btn secondary" onclick="resetTimer()">Reset</button>
     </div>
 
-    <div style="margin-top:20px;display:flex;justify-content:center;gap:9px;flex-wrap:wrap">
-      <button class="btn secondary" onclick="setTimer(25)">25 min</button>
-      <button class="btn secondary" onclick="setTimer(45)">45 min</button>
-      <button class="btn secondary" onclick="setTimer(60)">60 min</button>
+    <div class="custom-timer">
+  <p class="muted">CUSTOM SESSION</p>
+
+  <div class="time-picker">
+    <div class="time-column">
+      <label>Hours</label>
+      <select id="hoursPicker" size="5"></select>
+    </div>
+
+    <div class="time-column">
+      <label>Minutes</label>
+      <select id="minutesPicker" size="5"></select>
+    </div>
+
+    <div class="time-column">
+      <label>Seconds</label>
+      <select id="secondsPicker" size="5"></select>
+    </div>
+  </div>
+
+  <button class="btn" onclick="applyCustomTimer()">
+    Set Custom Time
+  </button>
     </div>
   </div>
 </section>
@@ -1693,81 +1767,127 @@ function updateStats() {
   document.getElementById("focusCount").textContent=
     getData("ff_focus",0);
 }
-
 /* FOCUS TIMER */
 
-let remaining=25*60;
-let interval=null;
-let totalMinutes=25;
+let remaining = 25 * 60;
+let interval = null;
+let selectedDuration = 25 * 60;
+let sessionDuration = 25 * 60;
 
-function displayTimer() {
-  const mins=Math.floor(remaining/60);
-  const secs=remaining%60;
+// Populate number selectors
+function populatePicker(id, max, selected) {
+  const picker = document.getElementById(id);
 
-  document.getElementById("timer").textContent=
-    String(mins).padStart(2,"0")+":"+
-    String(secs).padStart(2,"0");
+  for (let i = 0; i <= max; i++) {
+    const option = document.createElement("option");
+
+    option.value = i;
+    option.textContent = String(i).padStart(2, "0");
+
+    if (i === selected) option.selected = true;
+
+    picker.appendChild(option);
+  }
 }
 
+populatePicker("hoursPicker", 24, 0);
+populatePicker("minutesPicker", 59, 25);
+populatePicker("secondsPicker", 59, 0);
+
+// Display timer
+function displayTimer() {
+  const hours = Math.floor(remaining / 3600);
+  const minutes = Math.floor((remaining % 3600) / 60);
+  const seconds = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+}
+
+// Set custom time
+function applyCustomTimer() {
+  pauseTimer();
+
+  const hours = Number(document.getElementById("hoursPicker").value);
+  const minutes = Number(document.getElementById("minutesPicker").value);
+  const seconds = Number(document.getElementById("secondsPicker").value);
+
+  const totalSeconds = hours * 3600 + minutes * 60 + seconds;
+
+  if (totalSeconds <= 0) {
+    alert("Please select a time greater than zero.");
+    return;
+  }
+
+  selectedDuration = totalSeconds;
+  sessionDuration = totalSeconds;
+  remaining = totalSeconds;
+
+  displayTimer();
+
+  document.getElementById("timerStatus").textContent =
+    "Custom session selected.";
+}
+
+// Start timer
 function startTimer() {
-  if(interval!==null)return;
+  if (interval !== null || remaining <= 0) return;
 
   playSound("start");
 
-  document.getElementById("timerStatus").textContent=
+  document.getElementById("timerStatus").textContent =
     "Stay focused. Keep going.";
 
-  interval=setInterval(()=>{
-    if(remaining>0){
+  interval = setInterval(() => {
+    if (remaining > 0) {
       remaining--;
       displayTimer();
-    } else {
-      clearInterval(interval);
-      interval=null;
+    }
 
-      const previous=getData("ff_focus",0);
+    if (remaining <= 0) {
+      clearInterval(interval);
+      interval = null;
+
+      const previous = getData("ff_focus", 0);
+      const completedMinutes = Math.floor(sessionDuration / 60);
 
       localStorage.setItem(
         "ff_focus",
-        JSON.stringify(previous+totalMinutes)
+        JSON.stringify(previous + completedMinutes)
       );
 
-      document.getElementById("timerStatus").textContent=
+      document.getElementById("timerStatus").textContent =
         "Session complete! Well done.";
 
       updateStats();
       alert("Focus session completed!");
     }
-  },1000);
+  }, 1000);
 }
 
+// Pause timer
 function pauseTimer() {
   clearInterval(interval);
-  interval=null;
+  interval = null;
 
-  document.getElementById("timerStatus").textContent=
+  document.getElementById("timerStatus").textContent =
     "Timer paused.";
 }
 
+// Reset timer
 function resetTimer() {
   pauseTimer();
-  remaining=totalMinutes*60;
+
+  remaining = selectedDuration;
   displayTimer();
 
-  document.getElementById("timerStatus").textContent=
+  document.getElementById("timerStatus").textContent =
     "Ready to focus?";
 }
 
-function setTimer(minutes) {
-  pauseTimer();
-  totalMinutes=minutes;
-  remaining=minutes*60;
-  displayTimer();
-
-  document.getElementById("timerStatus").textContent=
-    "New session selected.";
-}
-
+displayTimer();
 /* PERSONAL NOTES */
 
 const notes=document.getElementById("notes");
