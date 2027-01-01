@@ -2209,7 +2209,21 @@ function renderHabits() {
     check.onchange=()=>{
   habits[index].done=check.checked;
 
-  playSound("task");
+  const today = new Date().toISOString().slice(0,10);
+
+  if (!Array.isArray(habits[index].completedDates)) {
+    habits[index].completedDates = [];
+  }
+
+  if (check.checked) {
+    if (!habits[index].completedDates.includes(today)) {
+      habits[index].completedDates.push(today);
+    }
+    playSound("task");
+  } else {
+    habits[index].completedDates =
+      habits[index].completedDates.filter(date => date !== today);
+  }
 
   save();
   renderHabits();
@@ -2332,6 +2346,17 @@ function startTimer() {
         "ff_focus",
         JSON.stringify(previous + completedMinutes)
       );
+      const sessions = getData("ff_focus_sessions", []);
+
+sessions.push({
+  date: new Date().toISOString(),
+  duration: sessionDuration
+});
+
+localStorage.setItem(
+  "ff_focus_sessions",
+  JSON.stringify(sessions)
+);
 
       document.getElementById("timerStatus").textContent =
         "Session complete! Well done.";
