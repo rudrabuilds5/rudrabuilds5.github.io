@@ -945,6 +945,11 @@ function closeBrainGym() {
 function startBrainGame(game) {
   const area = document.getElementById("brainGameArea");
 
+    if (game === "math") {
+    startMentalMath();
+    return;
+  }
+
   if (game !== "memory") {
     area.style.display = "block";
     area.innerHTML = "<h2>Coming Soon!</h2>";
