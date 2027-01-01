@@ -2138,16 +2138,20 @@ function renderTasks() {
     checkbox.checked=task.done;
 
     checkbox.onchange=()=>{
-      tasks[index].done=checkbox.checked;
+  tasks[index].done=checkbox.checked;
 
-      if (checkbox.checked) {
-        playSound("task");
-      }
+  tasks[index].completedAt = checkbox.checked
+    ? new Date().toISOString()
+    : null;
 
-      save();
-      renderTasks();
-      updateStats();
-    };
+  if (checkbox.checked) {
+    playSound("task");
+  }
+
+  save();
+  renderTasks();
+  updateStats();
+};
 
     const span=document.createElement("span");
     span.textContent=task.name;
